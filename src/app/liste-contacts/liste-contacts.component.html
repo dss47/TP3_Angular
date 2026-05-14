@@ -1,0 +1,118 @@
+<section class="card">
+  <div class="header">
+    <div>
+      <h2>Contacts ({{ contacts.length }})</h2>
+      <p class="muted">Filter the list with structural directives.</p>
+    </div>
+    <div class="filters">
+      <button
+        type="button"
+        (click)="filtreActif = null"
+        [class.active-filter]="filtreActif === null"
+      >
+        All ({{ contacts.length }})
+      </button>
+      <button
+        type="button"
+        (click)="filtreActif = true"
+        [class.active-filter]="filtreActif === true"
+      >
+        Active
+      </button>
+      <button
+        type="button"
+        (click)="filtreActif = false"
+        [class.active-filter]="filtreActif === false"
+      >
+        Inactive
+      </button>
+    </div>
+  </div>
+
+  @if (contactsFiltres.length === 0) {
+    <p class="muted">No contact in this category.</p>
+  }
+
+  @if (contacts.length > 10) {
+    <p class="notice">List is growing fast.</p>
+  } @else if (contacts.length > 0) {
+    <p class="notice">{{ contacts.length }} contact(s) saved.</p>
+  } @else {
+    <p class="notice">The list is empty.</p>
+  }
+
+  <ul class="contact-list">
+    @for (c of contactsFiltres; track c.email; let i = $index; let first = $first; let last = $last; let even = $even; let count = $count) {
+      <li
+        appSurvol
+        [appSurvol]="c.role === 'admin' ? '#ffe0e0' : '#e0f0ff'"
+        appHighlight
+        [isActive]="c.actif"
+        [ngClass]="{
+          'contact-actif': c.actif,
+          'contact-inactif': !c.actif,
+          'top-score': c.score >= 16,
+          'premier-item': first
+        }"
+      >
+        <div class="row">
+          <div class="main">
+            <span class="index">{{ i + 1 }}/{{ count }}</span>
+            <strong>{{ c.nom | uppercase }}</strong>
+            <span class="email">{{ c.email | slice:0:20 }}</span>
+            <span class="initiales">Init: {{ c.nom | initiales }}</span>
+          </div>
+          <div class="meta">
+            <span
+              [ngClass]="'score-' + (c.score >= 16 ? 'excellent' : c.score >= 10 ? 'passable' : 'echec')"
+            >
+              {{ c.score | number:'1.1-1' }}/20
+            </span>
+            <span class="percent">({{ c.score / 20 | percent:'1.0-0' }})</span>
+            <span class="mention">{{ c.score | mention }}</span>
+            <span class="date">{{ today | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+
+        <div class="row small">
+          @if (c.actif) { <span class="badge ok">Active</span> }
+          @else { <span class="badge off">Inactive</span> }
+          @if (first) { <span class="tag">First</span> }
+          @if (last) { <span class="tag">Last</span> }
+          <span class="tag">{{ even ? 'Even' : 'Odd' }}</span>
+
+          @switch (c.role) {
+            @case ('admin') { <span class="role">Role: Admin</span> }
+            @case ('user') { <span class="role">Role: User</span> }
+            @case ('guest') { <span class="role">Role: Guest</span> }
+            @default { <span class="role">Role: Unknown</span> }
+          }
+        </div>
+
+        <div class="actions">
+          <button type="button" (click)="toggleActif(c.email)">Toggle active</button>
+          <button type="button" class="danger" (click)="supprimer(c.email)">Delete</button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty">No results for this filter.</li>
+    }
+  </ul>
+
+  <table class="score-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of contacts; track c.email; let even = $even) {
+        <tr [style.background]="even ? '#f5f5f5' : '#ffffff'">
+          <td>{{ c.nom }}</td>
+          <td>{{ c.score }}/20</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

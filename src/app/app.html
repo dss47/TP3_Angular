@@ -1,0 +1,17 @@
+<div class="app">
+  <header class="app-header">
+    <div>
+      <h1>Angular 20 Contact Manager</h1>
+      <p>Directives, pipes, and services practice</p>
+    </div>
+  </header>
+
+  <section class="top-grid">
+    <app-stats-contacts></app-stats-contacts>
+    <app-formulaire-contact
+      (contactAjoute)="onContactAjoute($event)"
+    ></app-formulaire-contact>
+  </section>
+
+  <app-liste-contacts></app-liste-contacts>
+</div>

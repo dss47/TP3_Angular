@@ -1,0 +1,45 @@
+<section class="card">
+  <h3>Add contact</h3>
+  <form #form="ngForm" (ngSubmit)="ajouter()">
+    <div class="field">
+      <label for="nom">Name</label>
+      <input id="nom" name="nom" type="text" required [(ngModel)]="nom" />
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required [(ngModel)]="email" />
+    </div>
+
+    <div class="field">
+      <label for="score">Score (0-20)</label>
+      <input
+        id="score"
+        name="score"
+        type="number"
+        min="0"
+        max="20"
+        required
+        [(ngModel)]="score"
+      />
+    </div>
+
+    <div class="field">
+      <label for="role">Role</label>
+      <select id="role" name="role" [(ngModel)]="role">
+        <option value="admin">Admin</option>
+        <option value="user">User</option>
+        <option value="guest">Guest</option>
+      </select>
+    </div>
+
+    <div class="field checkbox">
+      <input id="actif" name="actif" type="checkbox" [(ngModel)]="actif" />
+      <label for="actif">Active</label>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="form.invalid">Add</button>
+    </div>
+  </form>
+</section>

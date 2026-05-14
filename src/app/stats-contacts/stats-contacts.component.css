@@ -1,0 +1,9 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+small {
+  color: #666666;
+}
